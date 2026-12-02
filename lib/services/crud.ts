@@ -46,5 +46,5 @@ export async function getSingleton<T>(path: string, fallback: T): Promise<T> {
   return snap.exists() ? ({ ...fallback, ...(snap.data() as object) } as T) : fallback
 }
 export async function saveSingleton<T extends object>(path: string, data: T) {
-  await setDoc(doc(getDb(), 'site', path), clean(data), { merge: true })
+  await setDoc(doc(getDb(), 'site', path), clean(data))
 }
