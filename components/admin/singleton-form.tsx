@@ -45,8 +45,9 @@ export function SingletonForm<T extends object>({ doc, title, desc, defaults, gr
       else if (f.type === 'image') { const msg = validateImageUrl(form[f.key], f.label); if (msg) return toast('err', msg) }
     setSaving(true)
     try {
-      const out: Record<string, unknown> = { ...form }
+      const out: Record<string, unknown> = {}
       for (const g of groups) for (const f of g.fields) {
+        out[f.key] = form[f.key]
         if (f.type === 'text') out[f.key] = String(form[f.key] ?? '').trim()
         if (f.type === 'lines') out[f.key] = String(form[f.key] ?? '').split('\n').map((s) => s.trim()).filter(Boolean)
         if (f.type === 'pairs') {
