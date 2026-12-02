@@ -3,20 +3,20 @@ import { useMemo, useState } from 'react'
 import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useAsync } from '@/lib/hooks/use-async'
 import { createItem, deleteItem, listAll, nextOrder, reorderItems, updateItem, type CollectionName } from '@/lib/services/crud'
-import { removeImages, uploadImage } from '@/lib/services/storage'
+import { validateImageUrl } from '@/lib/utils/image-url'
 import { ConfirmDialog, Modal, PageHead, State, useToast } from './ui'
 
 export type Field =
   | { key: string; label: string; type: 'text' | 'textarea' | 'number' | 'lines'; required?: boolean; placeholder?: string }
   | { key: string; label: string; type: 'boolean'; hint?: string }
-  | { key: string; label: string; type: 'image'; pathKey: string; required?: boolean }
+  | { key: string; label: string; type: 'image'; required?: boolean }
   | { key: string; label: string; type: 'select'; options: string[]; required?: boolean }
 
 type Row = Record<string, unknown> & { id: string }
 type Props = {
   collection: CollectionName; title: string; desc: string; singular: string; fields: Field[]
   defaults: Record<string, unknown>; titleKey: string; subtitleKey?: string; imageKey?: string
-  orderable?: boolean; visibilityKey?: string; badges?: { key: string; label: string }[]; storageFolder: string
+  orderable?: boolean; visibilityKey?: string; badges?: { key: string; label: string }[]
 }
 
 export function ResourceManager(p: Props) {
@@ -43,8 +43,7 @@ export function ResourceManager(p: Props) {
     try {
       await deleteItem(p.collection, deleting.id)
     } catch { toast('err', 'تعذر الحذف. تحقق من الصلاحيات.'); setBusy(false); return }
-    // بعد نجاح حذف السجل: نظّف الصور ثم أعد ترقيم العناصر المتبقية (بدون فجوات)
-    try { await removeImages(p.fields.filter((f) => f.type === 'image').map((f) => deleting[(f as { pathKey: string }).pathKey] as string | undefined)) } catch { /* لا يوقف العملية */ }
+    // بعد نجاح حذف السجل: أعد ترقيم العناصر المتبقية (بدون فجوات)
     try { if (p.orderable) await reorderItems(p.collection, rows.filter((r) => r.id !== deleting.id).map((r) => r.id)) } catch { toast('err', 'تم الحذف لكن تعذر إعادة ترقيم العناصر.') }
     toast('ok', 'تم الحذف'); setDeleting(null); setBusy(false); reload()
   }
@@ -85,8 +84,6 @@ function EditForm(p: Props & { initial: Row | null; nextOrder: number; onClose: 
     for (const f of p.fields) if (f.type === 'lines' && Array.isArray(base[f.key])) base[f.key] = (base[f.key] as string[]).join('\n')
     return base
   })
-  const [files, setFiles] = useState<Record<string, File>>({})
-  const [progress, setProgress] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
   const [err, setErr] = useState('')
   const set = (k: string, v: unknown) => setForm((s) => ({ ...s, [k]: v }))
@@ -94,37 +91,26 @@ function EditForm(p: Props & { initial: Row | null; nextOrder: number; onClose: 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setErr('')
     for (const f of p.fields) {
-      if ('required' in f && f.required) {
-        const missing = f.type === 'image' ? !files[f.key] && !form[f.key] : !String(form[f.key] ?? '').trim()
-        if (missing) return setErr(`الحقل «${f.label}» مطلوب.`)
-      }
+      if (f.type === 'image') {
+        const msg = validateImageUrl(form[f.key], f.label, Boolean(f.required)); if (msg) return setErr(msg)
+      } else if ('required' in f && f.required && !String(form[f.key] ?? '').trim()) return setErr(`الحقل «${f.label}» مطلوب.`)
     }
     setSaving(true)
-    const uploaded: string[] = []   // ما رُفع في هذه العملية (يُحذف إن فشل الحفظ)
-    const stale: string[] = []      // الصور القديمة (تُحذف فقط بعد نجاح الحفظ)
     try {
       const data: Record<string, unknown> = { ...form }
       delete data.id; delete data.createdAt; delete data.updatedAt
       for (const f of p.fields) {
         if (f.type === 'number') data[f.key] = Number(form[f.key] || 0)
         if (f.type === 'lines') data[f.key] = String(form[f.key] ?? '').split('\n').map((s) => s.trim()).filter(Boolean)
-        if (f.type === 'image' && files[f.key]) {
-          const up = await uploadImage(p.storageFolder, files[f.key], setProgress)
-          uploaded.push(up.path)
-          const old = p.initial?.[f.pathKey] as string | undefined
-          if (old) stale.push(old)
-          data[f.key] = up.url; data[f.pathKey] = up.path
-        }
+        if (f.type === 'image') data[f.key] = String(form[f.key] ?? '').trim()
       }
       if (p.initial) await updateItem(p.collection, p.initial.id, data)
       else await createItem(p.collection, { ...data, ...(p.orderable ? { order: p.nextOrder } : {}) })
-      await removeImages(stale)     // بعد نجاح حفظ السجل والرابط الجديد فقط
       toast('ok', 'تم الحفظ بنجاح'); p.onSaved()
     } catch (x) {
-      await removeImages(uploaded)  // تراجع: لا نترك صوراً يتيمة، والصورة القديمة ما زالت سليمة
       const code = (x as { code?: string }).code
       setErr(code === 'permission-denied' ? 'رفض الخادم الحفظ: تحقق من طول الحقول وصحة الروابط والصلاحيات.' : (x as Error).message || 'تعذر الحفظ. تحقق من الاتصال.')
-    } finally { setSaving(false); setProgress(null) }
+    } finally { setSaving(false) }
   }
 
   return <Modal title={`${p.initial ? 'تعديل' : 'إضافة'} ${p.singular}`} onClose={p.onClose} wide>
@@ -138,11 +124,10 @@ function EditForm(p: Props & { initial: Row | null; nextOrder: number; onClose: 
         {f.type === 'select' && <select value={String(form[f.key] ?? '')} onChange={(e) => set(f.key, e.target.value)}>{f.options.map((o) => <option key={o}>{o}</option>)}</select>}
         {f.type === 'boolean' && <span className="adm-check"><input type="checkbox" checked={Boolean(form[f.key])} onChange={(e) => set(f.key, e.target.checked)} />{f.hint}</span>}
         {f.type === 'image' && <div className="adm-upload">
-          {(files[f.key] || form[f.key]) && <img alt="" src={files[f.key] ? URL.createObjectURL(files[f.key]) : String(form[f.key])} />}
-          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => { const file = e.target.files?.[0]; if (file) setFiles((s) => ({ ...s, [f.key]: file })) }} />
+          {/^https:\/\/\S+$/.test(String(form[f.key] ?? '').trim()) && <img alt="" src={String(form[f.key]).trim()} />}
+          <input type="url" dir="ltr" inputMode="url" placeholder="https://example.com/image.jpg" value={String(form[f.key] ?? '')} onChange={(e) => set(f.key, e.target.value)} />
         </div>}
       </label>)}
-      {progress !== null && <div className="adm-progress full"><i style={{ width: `${progress}%` }} /><b>{progress}%</b></div>}
       {err && <p className="adm-error full" role="alert">{err}</p>}
       <div className="adm-row-end full"><button type="button" className="adm-btn ghost" onClick={p.onClose}>إلغاء</button><button className="adm-btn" disabled={saving}>{saving ? 'جارٍ الحفظ…' : 'حفظ'}</button></div>
     </form>

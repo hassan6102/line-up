@@ -4,14 +4,12 @@ import { test, before, after, beforeEach } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing'
 import { doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, collection, query, where, writeBatch, serverTimestamp } from 'firebase/firestore'
-import { ref, uploadBytes, getBytes } from 'firebase/storage'
 
 let env
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: 'demo-lineup',
     firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 },
-    storage: { rules: readFileSync('storage.rules', 'utf8'), host: '127.0.0.1', port: 9199 },
   })
 })
 after(async () => { await env?.cleanup() })
@@ -118,20 +116,4 @@ test('bookings: admin may change only status; visitor cannot update/delete', asy
 test('unknown collection denied', async () => {
   await assertFails(setDoc(doc(admin(), 'secrets/x'), { a: 1 }))
   await assertFails(getDoc(doc(anon(), 'secrets/x')))
-})
-
-// ───── Storage ─────
-const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3])
-const meta = (t) => ({ contentType: t })
-test('storage: public read; only admin uploads valid images', async () => {
-  const a = env.authenticatedContext('a1', { admin: true }).storage(); const v = env.unauthenticatedContext().storage(); const u = env.authenticatedContext('u1').storage()
-  await assertSucceeds(uploadBytes(ref(a, 'doctors/1700000000000_abc123.webp'), png, meta('image/webp')))
-  await assertSucceeds(getBytes(ref(v, 'doctors/1700000000000_abc123.webp')))
-  await assertFails(uploadBytes(ref(v, 'doctors/1700000000001_abc123.webp'), png, meta('image/webp')))
-  await assertFails(uploadBytes(ref(u, 'doctors/1700000000002_abc123.webp'), png, meta('image/webp')))
-  await assertFails(uploadBytes(ref(a, 'doctors/1700000000003_abc123.svg'), png, meta('image/svg+xml')))
-  await assertFails(uploadBytes(ref(a, 'doctors/1700000000004_abc123.webp'), png, meta('text/html')))
-  await assertFails(uploadBytes(ref(a, 'evil/1700000000005_abc123.webp'), png, meta('image/webp')))
-  await assertFails(uploadBytes(ref(a, 'doctors/shell.php'), png, meta('image/png')))
-  await assertFails(uploadBytes(ref(a, 'doctors/1700000000000_abc123.webp'), png, meta('image/webp')))   // لا استبدال لملف موجود
 })

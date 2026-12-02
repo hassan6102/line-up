@@ -1,0 +1,84 @@
+warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/admin.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/bookings/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/content/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/doctors/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/faqs/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/gallery/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/login/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/packages/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/services/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/settings/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/admin/testimonials/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/globals.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/privacy/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/services/[id]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'app/site-extra.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/admin/auth-gate.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/admin/resource-manager.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/admin/shell.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/admin/singleton-form.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/admin/ui.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/clinic-site.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/site/booking-form.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/site/site-provider.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'components/ui/button.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/SETUP.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eslint.config.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firebase.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'firestore.rules', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/firebase/client.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/hooks/use-async.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/services/auth.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/services/bookings.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/services/crud.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/services/seo-server.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/services/site-data.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/types/defaults.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/types/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/utils.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/utils/booking.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lib/utils/phone.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'next.config.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pnpm-lock.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pnpm-workspace.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'postcss.config.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'public/icon.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/set-admin.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/rules.test.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit.test.mts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tsconfig.json', LF will be replaced by CRLF the next time Git touches it
+ .env.example                          |     1 [31m-[m
+ README.md                             |     6 [32m+[m[31m-[m
+ app/admin/content/page.tsx            |     2 [32m+[m[31m-[m
+ app/admin/doctors/page.tsx            |     4 [32m+[m[31m-[m
+ app/admin/faqs/page.tsx               |     2 [32m+[m[31m-[m
+ app/admin/gallery/page.tsx            |     4 [32m+[m[31m-[m
+ app/admin/packages/page.tsx           |     2 [32m+[m[31m-[m
+ app/admin/services/page.tsx           |     4 [32m+[m[31m-[m
+ app/admin/settings/page.tsx           |     2 [32m+[m[31m-[m
+ app/admin/testimonials/page.tsx       |     4 [32m+[m[31m-[m
+ components/admin/resource-manager.tsx |    37 [32m+[m[31m-[m
+ components/admin/singleton-form.tsx   |    27 [32m+[m[31m-[m
+ docs/SETUP.md                         |    15 [32m+[m[31m-[m
+ eslint.config.mjs                     |     2 [32m+[m[31m-[m
+ firebase.json                         |    17 [32m+[m[31m-[m
+ lib/firebase/client.ts                |     5 [32m+[m[31m-[m
+ lib/services/image.ts                 |    48 [31m-[m
+ lib/services/storage.ts               |    23 [31m-[m
+ lib/types/index.ts                    |     2 [32m+[m[31m-[m
+ package.json                          |     3 [32m+[m[31m-[m
+ pnpm-lock.yaml                        | 11729 [32m+++++[m[31m---------------------------[m
+ pnpm-workspace.yaml                   |     7 [31m-[m
+ storage.rules                         |    18 [31m-[m
+ tests/rules.test.mjs                  |    18 [31m-[m
+ tests/unit.test.mts                   |    21 [32m+[m[31m-[m
+ 25 files changed, 1837 insertions(+), 10166 deletions(-)

@@ -1,7 +1,7 @@
 'use client'
 import { ResourceManager } from '@/components/admin/resource-manager'
 export default function Page() {
-  return <ResourceManager collection="faqs" title="الأسئلة الشائعة" desc="إدارة الأسئلة والإجابات وترتيبها." singular="سؤال" storageFolder="faqs"
+  return <ResourceManager collection="faqs" title="الأسئلة الشائعة" desc="إدارة الأسئلة والإجابات وترتيبها." singular="سؤال"
     titleKey="question" subtitleKey="answer" orderable
     defaults={{ question: '', answer: '', visible: true }}
     fields={[

@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { normalizePhone } from '../lib/utils/phone.ts'
-import { sniffImageKind } from '../lib/services/image.ts'
+import { validateImageUrl } from '../lib/utils/image-url.ts'
+import { parseSettingsDoc, getSeoSettings } from '../lib/services/seo-server.ts'
+import { validateBooking } from '../lib/utils/booking.ts'
 
 test('phone: accepted formats normalize to E.164', () => {
   const ok: [string, string][] = [
@@ -17,17 +19,14 @@ test('phone: invalid inputs rejected', () => {
   for (const bad of ['', 'abc12345', '0101234567', '010123456789', '01312345678', '12345', '966501234567', '+1', '٠١٠abc', '01012345678; drop', '+20 1312345678'])
     assert.equal(normalizePhone(bad), null, bad)
 })
-test('image: magic bytes', () => {
-  assert.equal(sniffImageKind(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0])), 'jpeg')
-  assert.equal(sniffImageKind(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0])), 'png')
-  assert.equal(sniffImageKind(new Uint8Array([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x57, 0x45, 0x42, 0x50])), 'webp')
-  assert.equal(sniffImageKind(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>')), null)
-  assert.equal(sniffImageKind(new TextEncoder().encode('GIF89a......')), null)
-  assert.equal(sniffImageKind(new Uint8Array([])), null)
+test('image url: https only, size/space limits, required handling', () => {
+  assert.equal(validateImageUrl('https://cdn.example.com/a.jpg', 'x'), null)
+  assert.equal(validateImageUrl('  https://cdn.example.com/a.jpg  ', 'x'), null)   // تُقص المسافات الطرفية
+  assert.equal(validateImageUrl('', 'x'), null)                                      // اختياري
+  assert.match(String(validateImageUrl('', 'الصورة', true)), /مطلوب/)
+  for (const bad of ['http://x.com/a.jpg', '/clinic-hero.png', 'javascript:alert(1)', 'data:image/png;base64,AAA', 'https://a b.com/x.png', 'ftp://x/y', 'https://' + 'a'.repeat(800)])
+    assert.notEqual(validateImageUrl(bad, 'x'), null, bad)
 })
-
-import { parseSettingsDoc, getSeoSettings } from '../lib/services/seo-server.ts'
-import { validateBooking } from '../lib/utils/booking.ts'
 
 test('seo: parses Firestore REST document and falls back safely', async () => {
   const doc = { fields: { seoTitle: { stringValue: 'عنوان' }, seoDescription: { stringValue: 'وصف' }, ogImageUrl: { stringValue: 'https://x.test/a.webp' },

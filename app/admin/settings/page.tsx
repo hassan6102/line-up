@@ -13,5 +13,5 @@ const groups = [
     { key: 'faq', label: 'الأسئلة الشائعة' }, { key: 'hours', label: 'مواعيد العمل' }, { key: 'contact', label: 'التواصل' }] }] },
 ]
 export default function Page() {
-  return <SingletonForm<SiteSettings> doc="settings" title="إعدادات الموقع" desc="SEO وإظهار الأقسام. الموقع حالياً بالعربية فقط." defaults={defaultSettings} groups={groups} folder="site" />
+  return <SingletonForm<SiteSettings> doc="settings" title="إعدادات الموقع" desc="SEO وإظهار الأقسام. الموقع حالياً بالعربية فقط." defaults={defaultSettings} groups={groups} />
 }

@@ -1,7 +1,7 @@
 'use client'
 import { ResourceManager } from '@/components/admin/resource-manager'
 export default function Page() {
-  return <ResourceManager collection="packages" title="الأسعار والباقات" desc="إدارة الباقات وأسعارها." singular="باقة" storageFolder="packages"
+  return <ResourceManager collection="packages" title="الأسعار والباقات" desc="إدارة الباقات وأسعارها." singular="باقة"
     titleKey="name" subtitleKey="description" orderable badges={[{ key: 'featured', label: 'مميزة' }]}
     defaults={{ name: '', sessions: 1, price: 0, oldPrice: 0, description: '', features: [], featured: false, visible: true }}
     fields={[

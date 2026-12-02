@@ -17,7 +17,7 @@ export type Testimonial = Id & {
   approved: boolean; visible: boolean
 }
 export type GalleryItem = Id & Orderable & {
-  imageUrl: string; imagePath: string; caption: string; category: string
+  imageUrl: string; imagePath?: string; caption: string; category: string
 }
 export type Faq = Id & Orderable & { question: string; answer: string }
 

@@ -32,5 +32,5 @@ const groups = [
   { title: 'سياسة الخصوصية (صفحة /privacy)', fields: [A('privacyText', 'النص (افصل الفقرات بسطر فارغ). راجعه مع مختص قانوني قبل الاعتماد.')] },
 ]
 export default function Page() {
-  return <SingletonForm<SiteContent> doc="content" title="محتوى الموقع" desc="النصوص والصور ومعلومات التواصل التي تظهر في الموقع." defaults={defaultContent} groups={groups} folder="site" />
+  return <SingletonForm<SiteContent> doc="content" title="محتوى الموقع" desc="النصوص والصور ومعلومات التواصل التي تظهر في الموقع." defaults={defaultContent} groups={groups} />
 }
