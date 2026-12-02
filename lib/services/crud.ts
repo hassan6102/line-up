@@ -46,5 +46,7 @@ export async function getSingleton<T>(path: string, fallback: T): Promise<T> {
   return snap.exists() ? ({ ...fallback, ...(snap.data() as object) } as T) : fallback
 }
 export async function saveSingleton<T extends object>(path: string, data: T) {
+  // Singleton forms submit the complete document. Replacing it also removes
+  // obsolete keys that would otherwise make Firestore rules reject every save.
   await setDoc(doc(getDb(), 'site', path), clean(data))
 }
