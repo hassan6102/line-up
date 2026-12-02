@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { Activity, CalendarCheck, HelpCircle, Image as ImageIcon, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Settings, Stethoscope, Tag, FileText, ClipboardList, ExternalLink } from 'lucide-react'
+import { Activity, CalendarCheck, HelpCircle, Image as ImageIcon, LayoutDashboard, LogOut, Menu, MessageSquareQuote, Settings, Stethoscope, Tag, ClipboardList, ExternalLink } from 'lucide-react'
 import { AuthGate, useAdminUser } from './auth-gate'
 import { ToastProvider } from './ui'
 import { signOutAdmin } from '@/lib/services/auth'
@@ -12,7 +12,7 @@ const nav = [
   { href: '/admin/doctors', label: 'الأطباء', icon: Stethoscope }, { href: '/admin/services', label: 'الخدمات', icon: ClipboardList },
   { href: '/admin/packages', label: 'الأسعار والباقات', icon: Tag }, { href: '/admin/testimonials', label: 'آراء العملاء', icon: MessageSquareQuote },
   { href: '/admin/gallery', label: 'معرض الصور', icon: ImageIcon }, { href: '/admin/faqs', label: 'الأسئلة الشائعة', icon: HelpCircle },
-  { href: '/admin/content', label: 'محتوى الموقع', icon: FileText }, { href: '/admin/settings', label: 'الإعدادات', icon: Settings },
+  { href: '/admin/settings', label: 'الإعدادات', icon: Settings },
 ]
 
 function Frame({ children }: { children: React.ReactNode }) {

@@ -1,7 +1,7 @@
 import type { SiteContent, SiteSettings } from './index'
 import { SECTION_KEYS } from './index'
 
-// نصوص افتراضية للتصميم الأصلي فقط (قابلة للتعديل بالكامل من /admin/content). لا بيانات اتصال أو أسعار أو أشخاص وهميين.
+// محتوى الموقع الثابت: عدّل النصوص والصور ومعلومات التواصل هنا ثم أعد النشر.
 export const defaultContent: SiteContent = {
   clinicName: 'Line Up Physiotherapy Clinic', logoUrl: '',
   heroTitle: 'حركتك هي بداية حياتك.',

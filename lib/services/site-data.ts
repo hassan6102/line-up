@@ -3,7 +3,7 @@ import { getSingleton, listPublic } from './crud'
 import { defaultContent, defaultSettings } from '@/lib/types/defaults'
 import type { Doctor, Faq, GalleryItem, Package, Service, SiteContent, SiteSettings, Testimonial } from '@/lib/types'
 
-export type SectionKey = 'content' | 'settings' | 'doctors' | 'services' | 'packages' | 'testimonials' | 'gallery' | 'faqs'
+export type SectionKey = 'settings' | 'doctors' | 'services' | 'packages' | 'testimonials' | 'gallery' | 'faqs'
 export type SiteData = {
   content: SiteContent; settings: SiteSettings
   doctors: Doctor[]; services: Service[]; packages: Package[]
@@ -16,9 +16,9 @@ export const emptySiteData: SiteData = { content: defaultContent, settings: defa
 const msg = (r: PromiseRejectedResult) => ((r.reason as { code?: string })?.code === 'permission-denied' ? 'تعذّر تحميل هذا القسم (صلاحيات).' : 'تعذّر تحميل هذا القسم. حاول مجدداً.')
 
 export async function loadSiteData(): Promise<SiteData> {
-  const keys: SectionKey[] = ['content', 'settings', 'doctors', 'services', 'packages', 'testimonials', 'gallery', 'faqs']
+  const keys: SectionKey[] = ['settings', 'doctors', 'services', 'packages', 'testimonials', 'gallery', 'faqs']
   const results = await Promise.allSettled([
-    getSingleton('content', defaultContent), getSingleton('settings', defaultSettings),
+    getSingleton('settings', defaultSettings),
     listPublic<Doctor>('doctors'), listPublic<Service>('services'), listPublic<Package>('packages'),
     listPublic<Testimonial & { order?: number }>('testimonials', [where('approved', '==', true)]),
     listPublic<GalleryItem>('gallery'), listPublic<Faq>('faqs'),
@@ -29,12 +29,12 @@ export async function loadSiteData(): Promise<SiteData> {
     if (r.status === 'fulfilled') return r.value as T
     errors[keys[i]] = msg(r); return fallback
   }
-  const settings = pick<SiteSettings>(1, defaultSettings)
+  const settings = pick<SiteSettings>(0, defaultSettings)
   return {
-    content: { ...defaultContent, ...pick<SiteContent>(0, defaultContent) },
+    content: defaultContent,
     settings: { ...defaultSettings, ...settings, sections: { ...defaultSettings.sections, ...settings.sections } },
-    doctors: pick(2, [] as Doctor[]), services: pick(3, [] as Service[]), packages: pick(4, [] as Package[]),
-    testimonials: pick(5, [] as Testimonial[]), gallery: pick(6, [] as GalleryItem[]), faqs: pick(7, [] as Faq[]), errors,
+    doctors: pick(1, [] as Doctor[]), services: pick(2, [] as Service[]), packages: pick(3, [] as Package[]),
+    testimonials: pick(4, [] as Testimonial[]), gallery: pick(5, [] as GalleryItem[]), faqs: pick(6, [] as Faq[]), errors,
   }
 }
 export const whatsappLink = (number: string, message: string) =>
